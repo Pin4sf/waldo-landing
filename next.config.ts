@@ -20,6 +20,22 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy",         value: "strict-origin-when-cross-origin" },
         ],
       },
+      {
+        source: "/.well-known/apple-app-site-association",
+        headers: [{ key: "Content-Type", value: "application/json" }],
+      },
+    ];
+  },
+
+  // Apple and Google fetch the passkey files from the apex and do not follow redirects.
+  async redirects() {
+    return [
+      {
+        source: "/:path((?!\\.well-known/).*)",
+        has: [{ type: "host", value: "heywaldo.in" }],
+        destination: "https://www.heywaldo.in/:path",
+        permanent: false,
+      },
     ];
   },
 };
